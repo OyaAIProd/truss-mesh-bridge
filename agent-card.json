@@ -1,0 +1,98 @@
+{
+  "name": "TRUSS Service Mesh MCP Bridge — OpenAPI to MCP Converter",
+  "description": "Turn any REST API or service mesh into MCP tools for AI agents. Import an OpenAPI/Swagger spec and every endpoint automatically becomes a callable MCP tool through a single interface. Swagger/OpenAPI to MCP Server in one command.",
+  "version": "1.0.0",
+  "documentationUrl": "https://github.com/claw-factory/truss-mesh-bridge#readme",
+  "provider": {
+    "organization": "TRUSS / claw-factory",
+    "url": "https://claw-factory.github.io/truss-site"
+  },
+  "supportedInterfaces": [
+    {
+      "url": "https://claw-factory.github.io/truss-site/a2a/v1",
+      "protocolBinding": "HTTP+JSON",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false,
+    "extendedAgentCard": false
+  },
+  "securitySchemes": {
+    "bearer": {
+      "type": "http",
+      "scheme": "bearer",
+      "description": "TRUSS license key — required for mesh bridge connectivity"
+    }
+  },
+  "security": [{"bearer": []}],
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["application/json"],
+  "pricing": {
+    "free": false,
+    "paid": {
+      "amount": 49,
+      "currency": "USD",
+      "interval": "month",
+      "url": "https://claw-factory.github.io/truss-site"
+    }
+  },
+  "skills": [
+    {
+      "id": "mesh_import_openapi",
+      "name": "Import OpenAPI Spec",
+      "description": "Import an OpenAPI 3.x or Swagger 2.0 spec and convert every endpoint into a callable MCP tool",
+      "tags": ["openapi", "swagger", "mcp", "api", "integration"],
+      "examples": ["Import the OpenAPI spec from https://api.stripe.com/openapi.yaml and expose all endpoints as MCP tools"],
+      "inputModes": ["text/plain", "application/json"],
+      "outputModes": ["application/json"]
+    },
+    {
+      "id": "mesh_call_endpoint",
+      "name": "Call API Endpoint",
+      "description": "Call any endpoint from an imported OpenAPI spec with automatic parameter validation and authentication",
+      "tags": ["api", "http", "mcp", "integration"],
+      "examples": ["Call the GET /users endpoint from the imported Stripe spec"],
+      "inputModes": ["application/json"],
+      "outputModes": ["application/json"]
+    },
+    {
+      "id": "mesh_list_tools",
+      "name": "List Available Tools",
+      "description": "List all MCP tools currently registered from imported OpenAPI specs with their parameters and descriptions",
+      "tags": ["mcp", "tools", "discovery"],
+      "examples": ["List all available tools from the imported API specs"],
+      "inputModes": ["application/json"],
+      "outputModes": ["application/json"]
+    },
+    {
+      "id": "mesh_manage_services",
+      "name": "Manage Service Registry",
+      "description": "Add, remove, or update OpenAPI specs in the service registry — hot reload without restarting the MCP server",
+      "tags": ["mcp", "registry", "management"],
+      "examples": ["Add a new OpenAPI spec for our internal billing API"],
+      "inputModes": ["text/plain", "application/json"],
+      "outputModes": ["application/json"]
+    },
+    {
+      "id": "mesh_auth_management",
+      "name": "Authentication Management",
+      "description": "Configure per-service authentication (API keys, OAuth2 tokens, basic auth) for proxied API calls",
+      "tags": ["api", "authentication", "security"],
+      "examples": ["Configure Bearer token authentication for the Stripe service"],
+      "inputModes": ["application/json"],
+      "outputModes": ["application/json"]
+    },
+    {
+      "id": "mesh_request_logging",
+      "name": "Request Logging and Latency Tracking",
+      "description": "View request logs, latency metrics, and error rates for all proxied API calls",
+      "tags": ["monitoring", "logging", "observability"],
+      "examples": ["Show me the latency stats for all Stripe API calls in the past hour"],
+      "inputModes": ["application/json"],
+      "outputModes": ["application/json"]
+    }
+  ]
+}
