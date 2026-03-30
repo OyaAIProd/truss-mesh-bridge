@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.claw-factory/truss-mesh-bridge",
+  "title": "TRUSS Mesh Bridge \u2014 OpenAPI to MCP",
+  "description": "Convert OpenAPI specs to MCP tools",
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "truss-mesh-bridge",
+      "version": "1.0.0",
+      "runtimeHint": "node",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "sourceUrl": "https://github.com/claw-factory/truss-mesh-bridge",
+  "license": "MIT"
+}
