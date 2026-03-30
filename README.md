@@ -1,5 +1,7 @@
 # TRUSS Service Mesh MCP Bridge
 
+[![SafeSkill 79/100](https://img.shields.io/badge/SafeSkill-79%2F100_Passes%20with%20Notes-yellow)](https://safeskill.dev/scan/claw-factory-truss-mesh-bridge)
+
 Turn any service mesh (collection of REST/gRPC APIs) into MCP tools for AI agents. Import an OpenAPI spec, and every endpoint becomes a callable tool through a single MCP interface.
 
 **Swagger/OpenAPI to MCP Server in one command.**
